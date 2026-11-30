@@ -42,6 +42,11 @@ def demo() -> FileResponse:
     return FileResponse(_ROOT / "demo" / "index.html")
 
 
+@app.get("/og.jpg", include_in_schema=False)
+def og_image() -> FileResponse:
+    return FileResponse(_ROOT / "demo" / "og.jpg", media_type="image/jpeg")
+
+
 @app.get("/sample", response_model=EvalSuite)
 def sample() -> EvalSuite:
     return _sample_suite()

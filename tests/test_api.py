@@ -9,6 +9,12 @@ def test_health() -> None:
     assert client.get("/health").json() == {"status": "ok"}
 
 
+def test_og_image_is_served() -> None:
+    response = client.get("/og.jpg")
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/jpeg"
+
+
 def test_evaluate_endpoint() -> None:
     response = client.post(
         "/evaluate",
